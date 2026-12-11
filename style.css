@@ -1,40 +1,410 @@
+:root{
+    --background:#fff;
+    --buttons:#74098fec;
+    --buttons-two:#691881ec;
+    --font:sans-serif;
+    --grey:rgb(138, 136, 136);
+}
+
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-body{
-    background-color: antiquewhite;
-}
+
 header{
     background-color: #fffeff;
     display: flex;
     justify-content: space-between;
-     padding:10px;
+    padding:10px;
+}
+#nav{
+    display: flex;
+    margin-top: -25px;
+    flex-direction: column;
+    padding:20px;
+    margin-left: 200px;
+    border-radius: 12px;   
+}
+#nav p{
+    font-family: var(--font);
+    margin-bottom: 12px;
+}
+#close{
+    margin-left: 60px;
 }
 
-ul{
+.logo img{
     display: flex;
-    list-style-type: none;
-    
-  
-}
- ul li {
-    display: flex;
-    justify-content: space-around;
-      padding: 0 12px;
+    height: 60px;
 }
 
-.logo{
+/* ----------MAIN----------- */
+.para{
+    font-size: 16px;
+    color:var(--grey);
     display: flex;
-    font-size: 20px;
-    font-family: sans-serif;
+    margin: 12px;
+    justify-content: left;
+    padding-top: -10px;
+    padding-bottom: -30px;
+    font-family: var(--font);
+}
+.par{
+    font-size: 16px;
+    color:#000;
+    display: flex;
+    margin-top: -20px;
+    padding: 12px;
+    margin-bottom: 20px;
+    justify-content: left;
+    padding-top: 10px;
+    font-family: var(--font); 
 }
 #text{
-   color: #fff;
-   display: flex;
-   margin: 12px;
-   justify-content: left;
-   padding-top: 200px;
-   font-size: 40px;
+    color:#000;
+    display: flex;
+    margin: 12px;
+    justify-content: left;
+    padding-top: 15px;
+    font-size: 45px;
+    font-family: var(--font);
+}
+span{
+    color: var(--buttons);
+}
+.buttons{
+    padding-left: 12px;
+    margin-top: -20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 12px;
+}
+.hero-btn{
+    text-decoration: none;
+    padding: 6px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+}
+.btns{
+    width: 120px;
+    border: 1px solid var(--buttons-two);
+    border-radius: 12px;
+    background: var(--buttons-two);
+    padding: 5px;
+}
+.hero-b{
+    text-decoration: none;
+    padding: 6px;
+    border-radius: 12px;
+    color:#000;
+    font-size: 15px;
+}
+.btnb{
+    width: 120px;
+    border: 1px solid var(--buttons-two);
+    border-radius: 12px;
+    padding: 5px;
+    background: transparent;
+}
+
+/* ----------LAPTOP SHOWCASE & GLOW----------- */
+.pic{
+    position: relative;
+    width: 92%;
+    max-width: 350px;
+    margin: 40px auto 10px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.purple-glow{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    height: 85%;
+    background: radial-gradient(
+        circle,
+        rgba(116, 9, 143, 0.42) 0%,
+        rgba(116, 9, 143, 0.16) 55%,
+        transparent 75%
+    );
+    filter: blur(26px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.pic img{
+    position: relative;
+    z-index: 1;
+    height: 200px;
+    width: auto;
+    transition-duration: 300ms;
+    transition-timing-function: ease-in-out;
+}
+.pic img:hover{
+    transform: scale(0.95);
+}
+
+/* Floating Glassmorphism Badges */
+.glass-badge{
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(116, 9, 143, 0.22);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    font-family: var(--font);
+    animation: floatBadge 4s ease-in-out infinite;
+}
+
+.badge-top{
+    top: -10px;
+    right: 4px;
+}
+
+.badge-bottom{
+    bottom: 4px;
+    left: 4px;
+    animation-delay: 2s;
+}
+
+.badge-icon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(116, 9, 143, 0.12);
+    color: var(--buttons);
+    font-size: 13px;
+}
+
+.badge-text{
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.badge-title{
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #000;
+}
+
+.badge-sub{
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--grey);
+}
+
+@keyframes floatBadge{
+    0%, 100%{
+        transform: translateY(0px);
+    }
+    50%{
+        transform: translateY(-5px);
+    }
+}
+
+/* ----------------projects----------------------- */
+/* ----------------projects----------------------- */
+.projects {
+    padding-top: 40px;
+    padding-bottom: 24px;
+}
+
+.head {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font);
+    margin-left: 20px;
+    font-size: 35px;
+    padding-bottom: 8px;
+}
+
+.head::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 55px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--buttons), #a855f7);
+    border-radius: 999px;
+}
+
+.card {
+    width: calc(100% - 40px);
+    max-width: 340px;
+    margin: 24px auto;
+    border-radius: 14px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+    transition: transform 250ms ease-in-out, box-shadow 250ms ease-in-out;
+}
+
+.card:hover {
+    transform: scale(0.9);
+   box-shadow: 0 2px 7px #000;
+}
+
+.card-preview {
+    width: 100%;
+    height: 155px;
+    background-color: #141414;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.card-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card1 {
+    color: #000;
+    font-family: var(--font);
+    background-color: #ffffff;
+    padding: 16px;
+}
+
+.card1 h2 {
+    font-size: 20px;
+    margin: 0 0 6px 0;
+    padding: 0;
+}
+
+.card1 p {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--grey);
+    margin: 0 0 12px 0;
+    padding: 0;
+}
+
+.card-link {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--buttons);
+    text-decoration: none;
+}
+
+.card-link:hover {
+    text-decoration: underline;
+}
+
+/* ----------------services----------------------- */
+.services {
+    padding-top: 32px;
+    padding-bottom: 24px;
+}
+
+.service-card {
+    width: calc(100% - 40px);
+    max-width: 340px;
+    margin: 20px auto;
+    padding: 18px;
+    border-radius: 14px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    font-family: var(--font);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    transition: transform 250ms ease-in-out, border-color 250ms ease-in-out, box-shadow 250ms ease-in-out;
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(116, 9, 143, 0.35);
+    box-shadow: 0 10px 22px rgba(116, 9, 143, 0.08);
+}
+
+.service-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(116, 9, 143, 0.1);
+    color: var(--buttons);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.service-card h3 {
+    font-size: 18px;
+    color: #000;
+    margin-bottom: 6px;
+}
+
+.service-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--grey);
+    margin: 0;
+}
+.contact{
+    color: #fff;
+       position: relative;
+    display: inline-block;
+    font-family: var(--font);
+    margin-left: 20px;
+    font-size: 35px;
+    padding-bottom: 8px;
+}
+.contact::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 55px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--buttons), #a855f7);
+    border-radius: 999px;   
+}
+.contact-lead{
+    color: #999999;
+    padding: 20px;
+    font-family: var(--font);
+}
+.contact-link p{
+     margin-left: 14px;
+}
+.contact-link{
+    color: #fff;
+    font-family: var(--font);
+    margin-left: 14px;
+    text-decoration: none;
+    padding-bottom:20px;
+}
+.contact-links {
+    display: flex;
+    margin-left: 25px;
+    padding: 17px;
+    flex-direction: row;
+   
+}
+.contact-links a{
+ color: #999999;
+ font-family: var(--font);
+ margin-left: 12px;
+    text-decoration: none;
 }
